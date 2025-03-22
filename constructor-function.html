@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor Function</title>
+</head>
+<body>
+    <script>
+        // constructor function
+        function Person(firstName, lastName){
+            // property 
+            this.firstName = firstName;
+            this.lastName = lastName;
+
+            // method 
+            this.sayHello = function(name){
+                console.info(`Halo ${name} my name is ${this.firstName}`);
+            }
+
+        }
+
+        // deklarasi instance object
+
+        const dony = new Person("Dony Yuli", "Handoko");
+        // dony.firstName = "Dony Yuli";
+        // dony.lastName = "Handoko";
+        dony.sayHello("Joko");
+
+        const budi = new Person("Budi Nugraha");
+        // budi.firstName = "Budi";
+        // budi.lastName = "Nugraha";
+        budi.sayHello("Toni");
+
+        console.log(dony);
+        console.log(budi);  
+    </script>
+</body>
+</html>
