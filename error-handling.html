@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Handling</title>
+</head>
+<body>
+    <script>
+        class MathUtil {
+
+          static sum(...numbers){
+
+            if(numbers.length === 0){
+                throw new Error("Masukan Setidaknya Satu Parameter");
+            }
+
+           let total = 0;
+            for (const number of numbers) {
+                total += number;
+            }
+
+            return total;
+
+          }
+            
+        }
+
+        try {
+            console.info(MathUtil.sum(1,1,1,1,1));
+        } catch (error) {
+            console.info(`Terjadi Error : ${error.message}`);
+        } finally {
+            console.info("Kode Program Sudah Selesai");
+        }
+        console.info("dony");
+
+
+        // menggunakan statement try finaly
+
+        class Counter {
+            constructor(value = 1){
+                this.value = value;
+            }
+
+            next(){
+                try{
+                    return this.value;
+                }finally{
+                    this.value++
+                }
+            }
+        }
+
+        const counter = new Counter;
+        console.info(counter.next());
+        console.info(counter.next());
+        console.info(counter.next());
+        console.info(counter.next());
+        console.info(counter.next());
+
+
+    </script>
+</body>
+</html>
