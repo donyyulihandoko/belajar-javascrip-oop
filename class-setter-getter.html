@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Setter dan Getter</title>
+</head>
+<body>
+    <script>
+
+        class Person {
+            constructor(firstName, middleName, lastName){
+                this.firstName = firstName;
+                this.middleName = middleName;
+                this.lastName = lastName;
+
+            }
+
+            get fullName(){
+                return `${this.firstName} ${this.middleName} ${this.lastName}`;
+            }
+
+            set fullName(value){
+                const result = value.split(" ");
+                this.firstName = result[0];
+                this.middleName = result[1];
+                this.lastName = result[2];
+            }
+
+            
+        }
+
+        const dony = new Person("Dony", "Yuli", "Handoko");
+        console.info(dony);
+        console.info(dony.fullName);
+
+        dony.fullName = "Budi Satrio Nugraha";
+        console.info(dony.fullName);
+        console.info(dony);
+    </script>
+</body>
+</html>
